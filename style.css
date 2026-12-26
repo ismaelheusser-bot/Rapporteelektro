@@ -1,0 +1,46 @@
+:root{--rot:#820014;--gruen:#237804;--grund:#f4f4f2;--flaeche:#fff;--text:#1d1d1f;--leise:#62646a;--rand:#d5d6d9;--warn:#fff4e5;--warntext:#7a4300}
+@media (prefers-color-scheme:dark){:root{--rot:#ff8a97;--gruen:#86cf66;--grund:#141416;--flaeche:#202124;--text:#f2f2f3;--leise:#a7a9b0;--rand:#3b3d42;--warn:#3a2a12;--warntext:#ffd79b}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--text);font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:620px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 100px)}
+.marke img{display:block;width:210px;height:auto}
+.marke{background:#fff;margin:0 -16px;padding:4px 16px 14px;margin-top:calc(-1*(env(safe-area-inset-top) + 14px));padding-top:calc(env(safe-area-inset-top) + 16px)}
+h1{font-size:28px;line-height:1.2;margin:18px 0 12px}
+h2{font-size:15px;color:var(--leise);font-weight:600;margin:22px 0 8px}
+.karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:12px;padding:14px;margin:0 0 10px}
+.leise{color:var(--leise);font-size:15px}
+.hinweis{background:var(--warn);color:var(--warntext);border-radius:10px;padding:12px 14px;font-size:15px;margin:0 0 14px}
+button.eintrag{display:block;width:100%;text-align:left;color:inherit;font:inherit}
+.eintrag b,.eintrag span{display:block;overflow-wrap:anywhere}
+.eintrag .fehlt{color:var(--rot);font-size:15px}
+.feld{margin:0 0 14px;min-width:0}
+label,legend{display:block;font-size:15px;color:var(--leise);margin:0 0 5px;padding:0}
+legend{float:left;width:100%;color:var(--text);font-weight:600;font-size:17px;margin-bottom:10px}
+legend+*{clear:both}
+fieldset{border:0;border-top:1px solid var(--rand);margin:18px 0;padding:16px 0 0;min-width:0}
+input,textarea{width:100%;min-width:0;min-height:48px;font:inherit;color:inherit;background:var(--flaeche);border:1px solid var(--rand);border-radius:10px;padding:11px 12px;margin:0;-webkit-appearance:none;appearance:none}
+input[type=date],input[type=time]{text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
+textarea{resize:vertical;display:block}
+.reihe{display:grid;gap:10px}
+.drei{grid-template-columns:1fr 1fr 1fr}.zwei{grid-template-columns:1fr 1fr}
+.stueck{display:grid;grid-template-columns:72px 88px 1fr 44px;gap:8px;margin-bottom:10px}
+.stueck .was{grid-column:1/-1;grid-row:1}
+.stueck .weg{grid-column:4}
+.stueck+.stueck{border-top:1px dashed var(--rand);padding-top:10px}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid #820014;background:#820014;color:#fff;font:600 17px/1.2 -apple-system,system-ui,sans-serif;text-align:center;cursor:pointer;touch-action:manipulation}
+.zweit{background:var(--flaeche);color:var(--text);border-color:var(--rand)}
+.text{background:none;border-color:transparent;color:var(--text);padding:10px 4px;font-weight:500}
+.rot{color:var(--rot)}
+.weg{min-height:44px;padding:0;font-size:22px;font-weight:400;color:var(--leise)}
+:focus-visible{outline:3px solid var(--gruen);outline-offset:1px}
+label.knopf{margin:0;font-size:17px;color:var(--text)}
+summary{font-weight:600;min-height:28px;cursor:pointer}
+#kundenbereich{margin-top:26px}
+.kopf{display:flex;justify-content:space-between}
+.leiste{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);background:var(--grund);border-top:1px solid var(--rand)}
+.leiste .knopf{flex:1;max-width:300px}
+#vorschlaege button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--flaeche);border:1px solid var(--rand);border-top:0;padding:12px;min-height:48px}
+#meldung{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);max-width:588px;margin:auto;background:#1d1d1f;color:#fff;border:1px solid #55575c;border-radius:12px;padding:13px 16px;font-size:16px}

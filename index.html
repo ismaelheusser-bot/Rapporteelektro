@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heusser Elektro Rapport</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rapport">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="liste">
+  <header class="marke"><img src="schriftzug.png" alt="Heusser Elektro" width="720" height="79"></header>
+  <h1>Rapporte</h1>
+  <p id="installieren" class="hinweis" hidden>Auf den Home-Bildschirm: in Safari auf <b>Teilen</b> tippen, dann <b>Zum Home-Bildschirm</b>.</p>
+  <section id="offen"></section>
+  <section id="gesendet"></section>
+  <details class="karte" id="kundenbereich">
+    <summary>Kundenliste <span id="kundenzahl" class="leise"></span></summary>
+    <p class="leise">Am PC unter «Kunden» auf «Export CSV» klicken, die Datei im OneDrive speichern und hier laden. Danach schlägt die App deine Kunden vor.</p>
+    <label class="knopf zweit">Datei laden<input id="kundendatei" type="file" accept=".csv,text/csv,text/plain" hidden></label>
+    <button id="kundenweg" class="knopf text rot" type="button" hidden>Kundenliste löschen</button>
+  </details>
+  <div class="leiste">
+    <button id="senden" class="knopf zweit" type="button" hidden></button>
+    <button id="neu" class="knopf" type="button">Neuer Rapport</button>
+  </div>
+</main>
+
+<main id="formular" hidden>
+  <header class="kopf">
+    <button id="zurueck" class="knopf text" type="button">‹ Rapporte</button>
+    <button id="loeschen" class="knopf text rot" type="button">Löschen</button>
+  </header>
+  <h1>Rapport</h1>
+  <form autocomplete="off">
+    <p id="warnung" class="hinweis" hidden>Dieser Rapport ist schon gesendet. Änderungen kommen am PC als zweiter Rapport an, der alte muss dort gelöscht werden.</p>
+    <div class="feld"><label for="kunde">Kunde</label><input id="kunde" type="text" autocapitalize="words" autocorrect="off" enterkeyhint="next"><div id="vorschlaege"></div></div>
+    <div class="feld"><label for="datum">Datum</label><input id="datum" type="date"></div>
+    <div class="feld"><label for="arbeiten">Arbeiten</label><textarea id="arbeiten" rows="3" placeholder="Was wurde gemacht?"></textarea></div>
+    <fieldset>
+      <legend>Arbeitszeit</legend>
+      <div class="reihe drei">
+        <div class="feld"><label for="von">Von</label><input id="von" type="time"></div>
+        <div class="feld"><label for="bis">Bis</label><input id="bis" type="time"></div>
+        <div class="feld"><label for="pause">Pause Min.</label><input id="pause" type="text" inputmode="numeric"></div>
+      </div>
+      <div class="reihe zwei">
+        <div class="feld"><label for="stunden">Stunden</label><input id="stunden" type="text" inputmode="decimal"></div>
+        <div class="feld"><label for="kilometer">Kilometer</label><input id="kilometer" type="text" inputmode="decimal"></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Material</legend>
+      <div id="material"></div>
+      <button id="materialneu" class="knopf zweit" type="button">Material hinzufügen</button>
+    </fieldset>
+    <div class="feld"><label for="notizen">Notiz für dich (nicht auf dem Rapport)</label><textarea id="notizen" rows="2"></textarea></div>
+  </form>
+  <div class="leiste">
+    <button id="spaeter" class="knopf zweit" type="button">Später senden</button>
+    <button id="einzeln" class="knopf" type="button">Senden</button>
+  </div>
+</main>
+<div id="meldung" role="status" hidden></div>
+<script src="rapport.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

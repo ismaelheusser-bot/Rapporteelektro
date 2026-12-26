@@ -24,6 +24,10 @@ input,textarea{width:100%;min-width:0;min-height:48px;font:inherit;color:inherit
 input[type=date],input[type=time]{text-align:left}
 input::-webkit-date-and-time-value{text-align:left}
 textarea{resize:vertical;display:block}
+.titel{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.titel label{margin:0}
+.klein{min-height:44px;padding:8px 16px;font-size:16px}
+#diktathinweis{margin:0 0 8px}
 .reihe{display:grid;gap:10px}
 .drei{grid-template-columns:1fr 1fr 1fr}.zwei{grid-template-columns:1fr 1fr}
 .stueck{display:grid;grid-template-columns:72px 88px 1fr 44px;gap:8px;margin-bottom:10px}

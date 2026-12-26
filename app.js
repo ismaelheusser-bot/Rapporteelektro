@@ -45,7 +45,7 @@ function oeffnen(r) {
   for (const f of FELDER) $(f).value = r[f] || '';
   $('warnung').hidden = !r.gesendet; $('einzeln').textContent = r.gesendet ? 'Nochmals senden' : 'Senden';
   $('spaeter').textContent = r.gesendet ? 'Schliessen' : 'Später senden';
-  $('vorschlaege').replaceChildren(); materialZeigen(); scrollTo(0, 0);
+  $('diktathinweis').hidden = true; $('vorschlaege').replaceChildren(); materialZeigen(); scrollTo(0, 0);
 }
 function neu() {
   const d = new Date();
@@ -85,6 +85,14 @@ function materialZeigen() {
   }));
 }
 $('materialneu').onclick = () => { aktiv.material.push({ menge: '1', einheit: 'Stk.', was: '' }); materialZeigen(); $('material').lastElementChild.querySelector('.was').focus(); };
+
+// --- Diktieren: Apps vom Home-Bildschirm kommen auf dem iPhone nicht zuverlässig an die Spracherkennung,
+// darum das Mikrofon der Tastatur. Der Knopf setzt den Cursor ans Ende, damit weiter angehängt wird.
+$('diktieren').onclick = () => {
+  const a = $('arbeiten'); if (a.value && !/\s$/.test(a.value)) a.value += ' ';
+  $('diktathinweis').hidden = false; a.focus(); a.setSelectionRange(a.value.length, a.value.length);
+};
+$('arbeiten').addEventListener('blur', () => $('diktathinweis').hidden = true);
 
 // --- Senden: «Teilen» → «In Dateien sichern» → OneDrive ---------------------------
 async function senden(liste) {

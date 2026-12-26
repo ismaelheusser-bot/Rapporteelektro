@@ -24,7 +24,7 @@ const Rapport = (() => {
     for (const [k, n] of [['stunden', 'Stunden'], ['kilometer', 'Kilometer'], ['pause', 'Pause']])
       if (String(r[k] || '').trim() && zahl(r[k]) === null) f.push(n + ' ist keine Zahl');
     const material = (r.material || []).some(m => eineZeile(m.was));
-    if (!eineZeile(r.arbeiten) && !zahl(r.stunden) && !zahl(r.kilometer) && !material) f.push('Arbeiten, Stunden oder Material fehlen');
+    if (!eineZeile(r.arbeiten) && !zahl(r.stunden) && !zahl(r.kilometer) && !material) f.push('Arbeitsbeschrieb, Stunden oder Material fehlen');
     return f;
   }
 

@@ -44,7 +44,11 @@
     <p id="warnung" class="hinweis" hidden>Dieser Rapport ist schon gesendet. Änderungen kommen am PC als zweiter Rapport an, der alte muss dort gelöscht werden.</p>
     <div class="feld"><label for="kunde">Kunde</label><input id="kunde" type="text" autocapitalize="words" autocorrect="off" enterkeyhint="next"><div id="vorschlaege"></div></div>
     <div class="feld"><label for="datum">Datum</label><input id="datum" type="date"></div>
-    <div class="feld"><label for="arbeiten">Arbeiten</label><textarea id="arbeiten" rows="3" placeholder="Was wurde gemacht?"></textarea></div>
+    <div class="feld">
+      <div class="titel"><label for="arbeiten">Arbeitsbeschrieb</label><button id="diktieren" class="knopf zweit klein" type="button">Diktieren</button></div>
+      <p id="diktathinweis" class="hinweis" hidden>Jetzt unten rechts auf der Tastatur auf das <b>Mikrofon</b> tippen und sprechen. Zum Beenden nochmals tippen.</p>
+      <textarea id="arbeiten" rows="5" placeholder="Was wurde gemacht?" aria-describedby="diktathinweis"></textarea>
+    </div>
     <fieldset>
       <legend>Arbeitszeit</legend>
       <div class="reihe drei">
